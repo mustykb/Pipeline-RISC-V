@@ -1,4 +1,4 @@
-module Branch_comp (
+module branch_comp (
     input logic [31:0] Data_A , Data_B ,
     input logic branch_unsigned,
     output  logic branch_eq ,branch_lt);

@@ -2,7 +2,7 @@ module sg_ctrl import state_pkg::*; (
 input state_pkg :: opcode_t by_opcode,
 input logic [2:0] func3,
 input  logic branch_eq ,branch_lt ,
-output logic pc_sel ,reg_wEn,branch_un,a_sel ,b_sel, dmem_we ,
+output logic pc_sel ,reg_wEn, branch_un, a_sel, b_sel, dmem_we,
 output logic [1:0] wb_sel ,
 output state_pkg :: Imm_sel_states Imm_sel ,
 output state_pkg :: alu_sel_states alu_sel

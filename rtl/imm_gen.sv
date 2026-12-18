@@ -1,4 +1,4 @@
-module Imm_gen import state_pkg::*;
+module imm_gen import state_pkg::*;
 (
     input logic [31:7] instruction,
     input state_pkg::Imm_sel_states Imm_sel,
