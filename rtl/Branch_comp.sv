@@ -1,9 +1,9 @@
 module Branch_comp (
-    input [31:0] Data_A , Data_B ,
-    input Branch_unsigned,
-    output Branch_eq ,Branch_lt);
+    input logic [31:0] Data_A , Data_B ,
+    input logic branch_unsigned,
+    output  logic branch_eq ,branch_lt);
  
-assign Branch_eq = (Data_A == Data_B);
-assign Branch_lt = (Branch_unsigned) ? (Data_A < Data_B) : ($signed(Data_A) < $signed(Data_B));
+assign branch_eq = (Data_A == Data_B);
+assign branch_lt = (branch_unsigned) ? (Data_A < Data_B) : ($signed(Data_A) < $signed(Data_B));
                      
 endmodule
