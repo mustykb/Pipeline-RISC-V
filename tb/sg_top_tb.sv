@@ -3,24 +3,34 @@ logic clk = 0, reset ;
  initial forever #10 clk = ~clk;
 
  int checks = 0 ,err = 0 ,pass = 0;
-
+int fd;
 sg_top dut_top (clk , reset);
+
+string prog_file; 
+string exp_file;
+logic [31:0] expected_regs [32];
 initial begin
 
-string prog_file;                                       
+                                      
 if (!$value$plusargs("prog=%s", prog_file))                // reads +prog=... from the command line
-    $fatal(1, "missing +prog=<file.hex>");
-$readmemh(prog_file, dut_top.inst_mem.i_mem);             // loads straight into imem's array
-   
+    $fatal(1, "missing +prog=<file.hex>");           // loads straight into imem's array
+ fd = $fopen(prog_file, "r");
+if (fd == 0) $fatal(1, "can't open %s", exp_file);
+$readmemh(prog_file, dut_top.inst_mem.i_mem);  
+$fclose(fd);
+
+if (!$value$plusargs("exp=%s", exp_file))                // reads +prog=... from the command line
+    $fatal(1, "missing +exp=<file.hex>");
+fd = $fopen(exp_file, "r");
+if (fd == 0) $fatal(1, "can't open %s", exp_file);
+$readmemh(exp_file, expected_regs);
+$fclose(fd);
+
  reset = 1;
  repeat (2) @(negedge clk);
  reset = 0;
  repeat (10) @(negedge clk);
-check_reg(1,5);
-check_reg(2,8);
-check_reg(3,13);
-check_reg(0, 0);                              // x0 must stay 0
-for (int i = 4; i < 32; i++) check_reg(i, 0); // nothing else got written
+for (int i = 0; i < 32; i++) check_reg(i,expected_regs[i] ); // nothing else got written
  $display("checked : %0d" , checks);
  $display("Passed : %0d ", pass);
  $display("errors : %0d " , err);
