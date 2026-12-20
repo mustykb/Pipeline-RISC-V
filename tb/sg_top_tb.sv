@@ -3,20 +3,18 @@ logic clk = 0, reset ;
  initial forever #10 clk = ~clk;
 
  int checks = 0 ,err = 0 ,pass = 0;
- 
-sg_top dut_top (clk , reset);
 
+sg_top dut_top (clk , reset);
 initial begin
  reset = 1;
  repeat (2) @(negedge clk);
  reset = 0;
  repeat (10) @(negedge clk);
- if(dut_top.reg_file.Register[3] !== 32'd12 ) begin
-    err += 1;
-   $fatal(1, "FAIL: x3=%0d expected 12", dut_top.reg_file.Register[3]);
- end
- else pass +=1;
- checks +=1;
+check_reg(1,5);
+check_reg(2,8);
+check_reg(3,13);
+check_reg(0, 0);                              // x0 must stay 0
+for (int i = 4; i < 32; i++) check_reg(i, 0); // nothing else got written
  $display("checked : %0d" , checks);
  $display("Passed : %0d ", pass);
  $display("errors : %0d " , err);
@@ -27,5 +25,14 @@ initial begin
  #100000;
     $fatal(1, "TIMEOUT");
 end
+
+task automatic check_reg(input int reg_num, input logic [31:0] value);
+    checks += 1;
+    if(value !== dut_top.reg_file.Register[reg_num]) begin
+      err += 1;
+    end
+    else pass += 1;
+endtask
+
 endmodule
 
