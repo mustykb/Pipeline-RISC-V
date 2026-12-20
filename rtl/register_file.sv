@@ -5,11 +5,9 @@ module register_file (
     output logic [31:0] Data_A , Data_B 
     );
 logic  [31:0] Register [32];  
-assign Register[0] = 32'b0 ;
-
-
 
 always_ff @(posedge clk) begin 
+    Register[0] <= 32'b0;
 if(Reg_write_enable && Addr_D != 0) begin
         Register[Addr_D] <= Data_D ;
     end
