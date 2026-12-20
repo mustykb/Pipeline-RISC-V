@@ -6,6 +6,12 @@ logic clk = 0, reset ;
 
 sg_top dut_top (clk , reset);
 initial begin
+
+string prog_file;                                       
+if (!$value$plusargs("prog=%s", prog_file))                // reads +prog=... from the command line
+    $fatal(1, "missing +prog=<file.hex>");
+$readmemh(prog_file, dut_top.inst_mem.i_mem);             // loads straight into imem's array
+   
  reset = 1;
  repeat (2) @(negedge clk);
  reset = 0;

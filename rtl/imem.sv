@@ -5,7 +5,7 @@ input logic [31:0] pc ,    // first 2 bits of pc are 00 because of the nature of
 output logic [31:0] instruction
 );
 logic [31:0] i_mem [1023:0];
-  initial $readmemh("sw/prog.hex", i_mem);
+  // file loading done in the tb
   assign instruction = i_mem[pc[11:2]];
 endmodule
 
