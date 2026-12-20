@@ -31,5 +31,6 @@ srli  x27, x5, 31       // 0x00000001
 srai  x28, x5, 31       // 0xFFFFFFFF
 sltiu x29, x2, -1       // 0x00000001  imm = 0xFFFFFFFF, 3 < that unsigned
 sub   x30, x5, x6       // 0x7FFFFFFF  wraps around
-srl   x31, x5, x26      // 0x00000002  only low 5 bits of x26 (=30) are used
+ // srl   x31, x5, x26      // 0x00000002  only low 5 bits of x26 (=30) are used
+auipc x31, 0x6;         // 0x00006080
 loop: j loop

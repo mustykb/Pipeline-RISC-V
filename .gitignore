@@ -2,3 +2,5 @@ obj_dir/
 build/
 sw/*.elf
 sw/*.hex
+*.png
+*.pdf

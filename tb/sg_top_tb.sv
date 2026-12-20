@@ -15,7 +15,7 @@ initial begin
 if (!$value$plusargs("prog=%s", prog_file))                // reads +prog=... from the command line
     $fatal(1, "missing +prog=<file.hex>");           // loads straight into imem's array
  fd = $fopen(prog_file, "r");
-if (fd == 0) $fatal(1, "can't open %s", exp_file);
+if (fd == 0) $fatal(1, "can't open %s", prog_file);
 $readmemh(prog_file, dut_top.inst_mem.i_mem);  
 $fclose(fd);
 
@@ -29,7 +29,7 @@ $fclose(fd);
  reset = 1;
  repeat (2) @(negedge clk);
  reset = 0;
- repeat (10) @(negedge clk);
+ repeat (1000) @(negedge clk);
 for (int i = 0; i < 32; i++) check_reg(i,expected_regs[i] ); // nothing else got written
  $display("checked : %0d" , checks);
  $display("Passed : %0d ", pass);
@@ -46,6 +46,7 @@ task automatic check_reg(input int reg_num, input logic [31:0] value);
     checks += 1;
     if(value !== dut_top.reg_file.Register[reg_num]) begin
       err += 1;
+      $display("FAIL x%0d: got %h, expected %h", reg_num, dut_top.reg_file.Register[reg_num], value);
     end
     else pass += 1;
 endtask
