@@ -43,6 +43,9 @@ op_jalr  : begin
 end 
 
 op_branch : begin   //branch
+a_sel = 1'b1;
+b_sel = 1'b1;
+Imm_sel = B_type;
      case(func3)
   3'b000 : pc_sel = (branch_eq) ? 1'b1 : 1'b0; //beq
   3'b001 : pc_sel = (~branch_eq) ? 1'b1 : 1'b0; //bne

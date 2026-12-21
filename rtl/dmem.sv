@@ -23,7 +23,7 @@ always_comb begin
         default : dmem_out = word;
     endcase
 end
-    always_ff @( clk ) begin 
+    always_ff @( posedge clk ) begin 
         if(dmem_we) begin
      case(func3)
       3'b0   : d_mem [address[11:2]][8*offset +: 8]  = data_b[7:0] ;  //storebyte
