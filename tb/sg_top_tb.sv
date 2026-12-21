@@ -12,14 +12,14 @@ logic [31:0] expected_regs [32];
 initial begin
 
                                       
-if (!$value$plusargs("prog=%s", prog_file))                // reads +prog=... from the command line
-    $fatal(1, "missing +prog=<file.hex>");           // loads straight into imem's array
+if (!$value$plusargs("prog=%s", prog_file))              
+    $fatal(1, "missing +prog=<file.hex>");           
  fd = $fopen(prog_file, "r");
 if (fd == 0) $fatal(1, "can't open %s", prog_file);
 $readmemh(prog_file, dut_top.inst_mem.i_mem);  
 $fclose(fd);
 
-if (!$value$plusargs("exp=%s", exp_file))                // reads +prog=... from the command line
+if (!$value$plusargs("exp=%s", exp_file))              
     $fatal(1, "missing +exp=<file.hex>");
 fd = $fopen(exp_file, "r");
 if (fd == 0) $fatal(1, "can't open %s", exp_file);
