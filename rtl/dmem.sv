@@ -15,8 +15,8 @@ assign word   = d_mem[address[11:2]];
 assign offset = address[1:0];
 always_comb begin 
     case(func3)
-        3'b000 : dmem_out = {{24{word[8*offset - 1]}}, word[8*offset +: 8]} ; //lb (load byte)
-        3'b001 : dmem_out = {{16{word[16*offset[1] - 1]}},word[16*offset[1] +: 16]};//lh (load half) 
+        3'b000 : dmem_out = {{24{word[8*offset +7]}}, word[8*offset +: 8]} ; //lb (load byte)
+        3'b001 : dmem_out = {{16{word[16*offset[1] +15]}},word[16*offset[1] +: 16]};//lh (load half) 
         3'b011 : dmem_out = word;   //lw 
         3'b100 : dmem_out =  {24'b0, word[8*offset +: 8]}; //lb unsigned
         3'b101 : dmem_out ={16'b0 ,word[16*offset[1] +: 16]};  //lh unsigned
