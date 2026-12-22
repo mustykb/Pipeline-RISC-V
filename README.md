@@ -1,11 +1,11 @@
 # RV32I RISC-V Core (SystemVerilog)
 
-A single-cycle RV32I core tested with a self-checking regression suite, now being extended into a 5-stage pipeline.
+Two RV32I cores: a single-cycle core with a self-checking regression suite, and a 5-stage pipeline built from it.
 
 ## Status
 
-- **`main`**: single-cycle core. All directed tests pass.
-- **`pipeline` branch**: 5-stage pipeline (IF / ID / EX / MEM / WB), in progress. It runs programs with NOP padding between dependent instructions. Hazard handling is next.
+- **Single-cycle** (`rtl/sg_top.sv`): all directed tests pass.
+- **5-stage pipeline** (`rtl/pipeline_top.sv`, IF / ID / EX / MEM / WB): passes 7 directed tests with NOPs between dependent instructions and after branches and jumps. Branches resolve in EX. Hazard handling in hardware is next.
 
 ## Verification
 
@@ -19,7 +19,9 @@ Directed tests:
 - `branch`: all six branch types, taken and not taken, forward and backward
 - `jals`: jal/jalr link value, odd jalr target, rd = rs1, rd = x0, backward jump
 
-Bugs these tests catch, now fixed:
+Pipeline tests (`sw/p_*.s`, run with `tb/pipe_top_tb.sv`): independent writes, ALU operations, store/load, taken and not-taken branch, jal, and jalr to an odd address.
+
+Bugs the single-cycle tests caught, now fixed:
 
 - LUI produced `0xfff80000` instead of `0x80000000` (U-type immediate)
 - `lb` and `lh` sign-extended from the wrong bit
