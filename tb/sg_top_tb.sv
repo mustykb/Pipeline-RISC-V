@@ -34,6 +34,7 @@ for (int i = 0; i < 32; i++) check_reg(i,expected_regs[i] ); // nothing else got
  $display("checked : %0d" , checks);
  $display("Passed : %0d ", pass);
  $display("errors : %0d " , err);
+ if (err != 0) $fatal(1, "TEST FAILED");
  $finish;
 end
 
